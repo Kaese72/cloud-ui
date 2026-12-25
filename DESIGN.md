@@ -325,7 +325,7 @@ they scale as one piece.
 |---|---|---|
 | bare | `/` (landing) | The landing page brings its own `TopBar` |
 | auth | public routes: login, register, forgot/reset password | Slim header: `BrandMark` (links to `/`) + `ThemeToggle`. Content is one centred `.auth-card` |
-| app | everything else (signed in) | `AppTopBar`: brand, section links (Home, Groups, Appliances, Invitations), `ThemeToggle`, `UserChip` → `/account`, log out |
+| app | everything else (signed in) | `AppTopBar`: brand, section links (Home, Groups, Appliances, Invitations, and Admin for platform admins), `ThemeToggle`, `UserChip` → `/account`, log out |
 
 `AppTopBar` is sticky with the glass background. Below `760px` its section
 links move to a second row you can swipe sideways. The app is mounted only
@@ -335,7 +335,7 @@ after the first route resolves, so the right layout renders from the start.
 
 | Class | Use |
 |---|---|
-| `.page` (`.page-narrow`) | Page column, max `820px` (`600px`), plus `.enter` for the rise-in |
+| `.page` (`.page-narrow`, `.page-wide`) | Page column, max `820px` (`600px`, `1100px` for wide tables such as the admin pages), plus `.enter` for the rise-in |
 | `.kicker`, `.page-title`, `.page-lede` | Page heading block |
 | `.panel` (`.panel-cloud`) | Card: radius `24px`, card fill, hairline border. Cloud variant is dashed |
 | `.panel-title`, `.panel-subtitle`, `.panel-header` | Inside panels. Subtitles are uppercase kicker-style |
@@ -346,6 +346,7 @@ after the first route resolves, so the right layout renders from the start.
 | `.rows` / `.row` / `.row-main` / `.row-title` / `.row-meta` / `.row-actions` | Lists of things with actions |
 | `.table` (in `.table-scroll`) | Tabular data, uppercase faint headers |
 | `.details` | Key/value pairs (`dl`) |
+| `.device-icon` + `-active`/`-pending`/`-revoked`, `.led` | The small Appliance with its status LED, in Appliance lists |
 | `.dialog-backdrop` / `.dialog` / `.dialog-title` / `.dialog-actions` | Modal: blurred backdrop, surface card, radius `24px` |
 | `.auth-card`, `.auth-title`, `.auth-subtitle`, `.auth-links` | Auth pages. Radius `28px`, titles end with a full stop ("Welcome back.") |
 | `.empty`, `.hint` | Quiet muted text |

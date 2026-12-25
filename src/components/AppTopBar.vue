@@ -1,18 +1,32 @@
 <script setup>
+import { computed } from 'vue'
+import { useRoute } from 'vue-router'
 import BrandMark from './BrandMark.vue'
 import ThemeToggle from './ThemeToggle.vue'
 import UserChip from './UserChip.vue'
+import { useCurrentUser } from '../composables/useCurrentUser.js'
 
 // Top bar for the signed-in app: same look as the landing page's, with the
 // app sections as links and account / log out on the right.
 defineEmits(['logout'])
 
-const links = [
+const route = useRoute()
+const { user } = useCurrentUser()
+
+const links = computed(() => [
   { to: '/home', label: 'Home' },
   { to: '/groups', label: 'Groups' },
   { to: '/appliances', label: 'Appliances' },
   { to: '/invitations', label: 'Invitations' },
-]
+  // Only platform admins (people operating Humi Cloud) see this.
+  ...(user.value?.platformAdmin ? [{ to: '/admin/users', label: 'Admin', section: '/admin' }] : []),
+])
+
+// A link stays highlighted on every page of its section (e.g. Admin on both
+// /admin/users and /admin/appliances).
+function inSection(link) {
+  return !!link.section && route.path.startsWith(link.section)
+}
 </script>
 
 <template>
@@ -23,7 +37,12 @@ const links = [
       </router-link>
 
       <nav class="links" aria-label="Main">
-        <router-link v-for="link in links" :key="link.to" :to="link.to">{{ link.label }}</router-link>
+        <router-link
+          v-for="link in links"
+          :key="link.to"
+          :to="link.to"
+          :class="{ 'router-link-active': inSection(link) }"
+        >{{ link.label }}</router-link>
         <!-- A separate site (humi-docs) behind the same ingress, not a route. -->
         <a href="/docs/">Docs</a>
       </nav>

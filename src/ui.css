@@ -43,6 +43,9 @@ code {
 .page-narrow {
   max-width: 600px;
 }
+.page-wide {
+  max-width: 1100px;
+}
 .page-title {
   margin: 0 0 8px;
   font-size: clamp(2rem, 4vw, 2.8rem);
@@ -372,6 +375,49 @@ input[type="checkbox"] {
   font-size: 0.88rem;
   color: var(--muted);
   line-height: 1.5;
+}
+
+/* ---------- appliance device icon ---------- */
+/* A small Appliance with its status LED, like the one on the landing page.
+   Used in Appliance lists: .device-icon + .device-icon-active/-pending/-revoked
+   around a .led. Prefixed so it can't restyle the landing scenes' own
+   .device/.led. */
+.device-icon {
+  position: relative;
+  flex-shrink: 0;
+  width: 46px;
+  height: 30px;
+  border-radius: 9px;
+  background: linear-gradient(160deg, #26364a, #141e2b 70%);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+.device-icon .led {
+  position: absolute;
+  top: 6px;
+  right: 7px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #5f6d7d;
+}
+.device-icon-active .led {
+  background: var(--green);
+  box-shadow: 0 0 6px var(--green);
+  animation: device-icon-breathe 2.4s ease-in-out infinite;
+}
+.device-icon-pending .led {
+  background: var(--warm);
+  box-shadow: 0 0 6px var(--warm);
+}
+.device-icon-revoked {
+  opacity: 0.45;
+}
+@keyframes device-icon-breathe {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .device-icon-active .led { animation: none; }
 }
 
 /* ---------- key/value (secrets, details) ---------- */

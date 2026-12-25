@@ -156,7 +156,7 @@ function formatDate(value) {
       </p>
       <ul v-else class="rows">
         <li v-for="a in appliances" :key="a.id" class="row">
-          <span class="device" :class="`device-${a.status}`" aria-hidden="true"><span class="led" /></span>
+          <span class="device-icon" :class="`device-icon-${a.status}`" aria-hidden="true"><span class="led" /></span>
           <div class="row-main">
             <p class="row-title">
               {{ a.name }}
@@ -229,43 +229,5 @@ function formatDate(value) {
 .faint {
   color: var(--faint);
   font-size: 0.8rem;
-}
-/* A small Appliance with its status LED, like the one on the landing page. */
-.device {
-  position: relative;
-  flex-shrink: 0;
-  width: 46px;
-  height: 30px;
-  border-radius: 9px;
-  background: linear-gradient(160deg, #26364a, #141e2b 70%);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-}
-.led {
-  position: absolute;
-  top: 6px;
-  right: 7px;
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: #5f6d7d;
-}
-.device-active .led {
-  background: var(--green);
-  box-shadow: 0 0 6px var(--green);
-  animation: breathe 2.4s ease-in-out infinite;
-}
-.device-pending .led {
-  background: var(--warm);
-  box-shadow: 0 0 6px var(--warm);
-}
-.device-revoked {
-  opacity: 0.45;
-}
-@keyframes breathe {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0.35; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .device-active .led { animation: none; }
 }
 </style>
