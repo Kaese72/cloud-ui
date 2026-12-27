@@ -44,6 +44,10 @@ onMounted(async () => {
         <span class="shortcut-title">Appliances</span>
         <span class="shortcut-body">The Humi Appliances your group owns, and their Cloud connection.</span>
       </router-link>
+      <router-link to="/subscriptions" class="shortcut">
+        <span class="shortcut-title">Subscriptions</span>
+        <span class="shortcut-body">What your group has subscribed to, and how much of it is in use.</span>
+      </router-link>
       <router-link to="/groups" class="shortcut">
         <span class="shortcut-title">Groups</span>
         <span class="shortcut-body">Who you share your homes with, and what they can do.</span>

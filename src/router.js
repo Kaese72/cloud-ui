@@ -7,6 +7,7 @@ import Home from './Home.vue';
 import Groups from './Groups.vue';
 import Appliances from './Appliances.vue';
 import Invitations from './Invitations.vue';
+import Subscriptions from './Subscriptions.vue';
 import Account from './Account.vue';
 import NotFound from './NotFound.vue';
 import Login from './Login.vue';
@@ -18,6 +19,7 @@ import ApplianceLogin from './ApplianceLogin.vue';
 import Admin from './admin/Admin.vue';
 import AdminUsers from './admin/AdminUsers.vue';
 import AdminAppliances from './admin/AdminAppliances.vue';
+import AdminBundles from './admin/AdminBundles.vue';
 
 const routes = [
   { path: '/login', name: 'Login', component: Login, meta: { public: true } },
@@ -29,6 +31,7 @@ const routes = [
   { path: '/groups', name: 'Groups', component: Groups },
   { path: '/appliances', name: 'Appliances', component: Appliances },
   { path: '/invitations', name: 'Invitations', component: Invitations },
+  { path: '/subscriptions', name: 'Subscriptions', component: Subscriptions },
   { path: '/enroll', name: 'Enroll', component: Enroll },
   { path: '/appliance-login', name: 'ApplianceLogin', component: ApplianceLogin },
   { path: '/account', name: 'Account', component: Account },
@@ -40,6 +43,7 @@ const routes = [
       { path: '', redirect: { name: 'AdminUsers' } },
       { path: 'users', name: 'AdminUsers', component: AdminUsers },
       { path: 'appliances', name: 'AdminAppliances', component: AdminAppliances },
+      { path: 'bundles', name: 'AdminBundles', component: AdminBundles },
     ],
   },
   { path: '/:pathMatch(.*)*', name: 'NotFound', component: NotFound }

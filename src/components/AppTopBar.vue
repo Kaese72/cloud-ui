@@ -17,6 +17,7 @@ const links = computed(() => [
   { to: '/home', label: 'Home' },
   { to: '/groups', label: 'Groups' },
   { to: '/appliances', label: 'Appliances' },
+  { to: '/subscriptions', label: 'Subscriptions' },
   { to: '/invitations', label: 'Invitations' },
   // Only platform admins (people operating Humi Cloud) see this.
   ...(user.value?.platformAdmin ? [{ to: '/admin/users', label: 'Admin', section: '/admin' }] : []),

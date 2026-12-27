@@ -4,6 +4,7 @@
 const tabs = [
   { to: { name: 'AdminUsers' }, label: 'Users' },
   { to: { name: 'AdminAppliances' }, label: 'Appliances' },
+  { to: { name: 'AdminBundles' }, label: 'Bundles' },
 ]
 </script>
 
@@ -11,7 +12,7 @@ const tabs = [
   <div class="page page-wide enter">
     <p class="kicker">Humi Cloud</p>
     <h1 class="page-title">Admin</h1>
-    <p class="page-lede">Every user and Appliance in Humi Cloud, across all groups.</p>
+    <p class="page-lede">Every user and Appliance in Humi Cloud, across all groups, and the bundles they can purchase.</p>
 
     <nav class="tabs" aria-label="Admin">
       <router-link v-for="tab in tabs" :key="tab.label" :to="tab.to" class="tab">{{ tab.label }}</router-link>
