@@ -53,7 +53,7 @@ async function proceed() {
   working.value = true
   try {
     const name = `Appliance ${new Date().toLocaleDateString()}`
-    const response = await axios.post('/appliance-registry/v0/appliances/enroll', { name })
+    const response = await axios.post('/service/appliance-registry/v0/appliances/enroll', { name })
     const { applianceId, exchangeCode } = response.data
     pendingTarget.searchParams.set('code', exchangeCode)
     pendingTarget.searchParams.set('state', pendingState)

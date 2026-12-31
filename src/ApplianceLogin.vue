@@ -34,7 +34,7 @@ const confirmHost = ref(null)
 let pendingTarget = null
 
 function loginCodeUrl(applianceId) {
-  return `/appliance-registry/v0/appliances/${encodeURIComponent(applianceId)}/login-code`
+  return `/service/appliance-registry/v0/appliances/${encodeURIComponent(applianceId)}/login-code`
 }
 
 // A user can belong to several groups but is only ever "in" one at a time, and
@@ -50,7 +50,7 @@ async function requestLoginCode(applianceId) {
   }
 
   const originalGroupId = currentGroupId.value
-  const groups = (await axios.get('/cloud-user-registry/v0/groups')).data ?? []
+  const groups = (await axios.get('/service/cloud-user-registry/v0/groups')).data ?? []
   let switched = false
   try {
     for (const group of groups) {

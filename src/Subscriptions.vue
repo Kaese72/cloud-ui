@@ -53,7 +53,7 @@ onMounted(async () => {
 
 async function fetchIsAdmin() {
   try {
-    const response = await axios.get('/cloud-user-registry/v0/groups/current')
+    const response = await axios.get('/service/cloud-user-registry/v0/groups/current')
     isAdmin.value = !!response.data.admin
   } catch {
     isAdmin.value = false

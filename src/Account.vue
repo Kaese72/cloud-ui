@@ -17,7 +17,7 @@ onMounted(fetchUser)
 
 async function fetchUser() {
   try {
-    const response = await axios.get('/cloud-user-registry/v0/users/me')
+    const response = await axios.get('/service/cloud-user-registry/v0/users/me')
     user.value = response.data
     error.value = null
     resetForm()
@@ -45,7 +45,7 @@ async function saveUser() {
   saving.value = true
   saveError.value = null
   try {
-    const response = await axios.put('/cloud-user-registry/v0/users/me', {
+    const response = await axios.put('/service/cloud-user-registry/v0/users/me', {
       name: form.value.name,
       surname: form.value.surname,
       email: form.value.email,
@@ -80,7 +80,7 @@ async function changePassword() {
   changingPassword.value = true
   passwordError.value = null
   try {
-    await axios.put('/cloud-user-registry/v0/users/me/password', {
+    await axios.put('/service/cloud-user-registry/v0/users/me/password', {
       currentPassword,
       newPassword,
     })

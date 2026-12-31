@@ -9,7 +9,7 @@ import vueDevTools from 'vite-plugin-vue-devtools'
 // once deployed. Keep in sync with the ingress in huemie-gitops-base
 // (cloud/base/ingress). Set CLOUD_URL to use another Humi Cloud.
 const cloudUrl = process.env.CLOUD_URL || 'https://cloud.humi.kaese.space'
-const cloudPaths = ['/cloud-user-registry', '/appliance-registry', '/subscription-service', '/docs']
+const cloudPaths = ['/service', '/docs']
 
 // https://vite.dev/config/
 export default defineConfig({

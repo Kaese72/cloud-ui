@@ -36,11 +36,11 @@ const currentGroupId = computed(() => {
   return decodeJwtPayload(useToken.value)?.groupId ?? null
 })
 
-const LOGIN_URL = '/cloud-user-registry/v0/authentication/login'
-const LOGOUT_URL = '/cloud-user-registry/v0/authentication/logout'
-const REGISTRATION_URL = '/cloud-user-registry/v0/registration'
-const REQUEST_PASSWORD_RESET_URL = '/cloud-user-registry/v0/authentication/password-reset'
-const CONFIRM_PASSWORD_RESET_URL = '/cloud-user-registry/v0/authentication/password-reset/confirm'
+const LOGIN_URL = '/service/cloud-user-registry/v0/authentication/login'
+const LOGOUT_URL = '/service/cloud-user-registry/v0/authentication/logout'
+const REGISTRATION_URL = '/service/cloud-user-registry/v0/registration'
+const REQUEST_PASSWORD_RESET_URL = '/service/cloud-user-registry/v0/authentication/password-reset'
+const CONFIRM_PASSWORD_RESET_URL = '/service/cloud-user-registry/v0/authentication/password-reset/confirm'
 const REFRESH_INTERVAL_MS = 8 * 60 * 1000 // 8 min; use-token expires in 10 min
 
 function setToken(token) {
@@ -60,7 +60,7 @@ function clearToken() {
 async function attemptCookieRefresh() {
   try {
     const response = await axios.post(LOGIN_URL, {}, { withCredentials: true })
-    setToken(response.data['use-token'])
+    setToken(response.data.useToken)
     return true
   } catch {
     clearToken()
@@ -86,7 +86,7 @@ export function useAuth() {
 
   async function login(username, password) {
     const response = await axios.post(LOGIN_URL, { username, password }, { withCredentials: true })
-    setToken(response.data['use-token'])
+    setToken(response.data.useToken)
     startRefreshInterval()
   }
 
@@ -94,15 +94,15 @@ export function useAuth() {
   // them in exactly as login would.
   async function register({ username, password, name, surname, email }) {
     const response = await axios.post(REGISTRATION_URL, { username, password, name, surname, email }, { withCredentials: true })
-    setToken(response.data['use-token'])
+    setToken(response.data.useToken)
     startRefreshInterval()
   }
 
   // selectGroup switches the active group to one the caller already
   // belongs to, re-issuing both tokens scoped to it.
   async function selectGroup(groupId) {
-    const response = await axios.post(`/cloud-user-registry/v0/groups/${groupId}/select`, {}, { withCredentials: true })
-    setToken(response.data['use-token'])
+    const response = await axios.post(`/service/cloud-user-registry/v0/groups/${groupId}/select`, {}, { withCredentials: true })
+    setToken(response.data.useToken)
   }
 
   async function logout() {

@@ -5,7 +5,7 @@ import axios from 'axios'
 // Group in the caller's use token. Purchasing and deactivating are for Group
 // admins only, which the service checks itself.
 
-const base = '/subscription-service/v0'
+const base = '/service/subscriptions/v0'
 
 export async function fetchPurchasableBundles() {
   const response = await axios.get(`${base}/bundles`)
@@ -99,7 +99,7 @@ export const statusBadges = {
 // fetchMemberNames maps the user ids of the current Group's members to their
 // usernames, to show who did what in a history.
 export async function fetchMemberNames() {
-  const response = await axios.get('/cloud-user-registry/v0/groups/current/members')
+  const response = await axios.get('/service/cloud-user-registry/v0/groups/current/members')
   return new Map((response.data ?? []).map(m => [m.userId, m.username]))
 }
 

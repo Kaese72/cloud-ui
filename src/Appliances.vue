@@ -22,7 +22,7 @@ onMounted(async () => {
 
 async function fetchIsAdmin() {
   try {
-    const response = await axios.get('/cloud-user-registry/v0/groups/current')
+    const response = await axios.get('/service/cloud-user-registry/v0/groups/current')
     isAdmin.value = !!response.data.admin
   } catch {
     isAdmin.value = false
@@ -31,7 +31,7 @@ async function fetchIsAdmin() {
 
 async function fetchAppliances() {
   try {
-    const response = await axios.get('/appliance-registry/v0/appliances', {
+    const response = await axios.get('/service/appliance-registry/v0/appliances', {
       params: showRevoked.value ? { includeRevoked: true } : {},
     })
     appliances.value = response.data ?? []
@@ -49,7 +49,7 @@ async function register() {
   registerError.value = null
   justRegistered.value = null
   try {
-    const response = await axios.post('/appliance-registry/v0/appliances', { name: registerName.value })
+    const response = await axios.post('/service/appliance-registry/v0/appliances', { name: registerName.value })
     justRegistered.value = {
       id: response.data.id,
       claimToken: response.data.claimToken,
@@ -69,7 +69,7 @@ async function revoke(appliance) {
   actionApplianceId.value = appliance.id
   actionError.value = null
   try {
-    await axios.post(`/appliance-registry/v0/appliances/${appliance.id}/revoke`)
+    await axios.post(`/service/appliance-registry/v0/appliances/${appliance.id}/revoke`)
     await fetchAppliances()
   } catch (err) {
     actionError.value = err.response?.data?.detail ?? err.message
@@ -84,7 +84,7 @@ async function rotate(appliance) {
   actionError.value = null
   justRotated.value = null
   try {
-    const response = await axios.post(`/appliance-registry/v0/appliances/${appliance.id}/rotate`)
+    const response = await axios.post(`/service/appliance-registry/v0/appliances/${appliance.id}/rotate`)
     justRotated.value = {
       id: appliance.id,
       applianceSecret: response.data.applianceSecret,

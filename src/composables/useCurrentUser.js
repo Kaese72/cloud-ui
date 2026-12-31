@@ -18,7 +18,7 @@ watch(useAuth().isAuthenticated, (authenticated) => {
 function load() {
   if (user.value) return Promise.resolve(user.value)
   if (!pending) {
-    pending = axios.get('/cloud-user-registry/v0/users/me')
+    pending = axios.get('/service/cloud-user-registry/v0/users/me')
       .then((response) => {
         user.value = response.data
         failed.value = false

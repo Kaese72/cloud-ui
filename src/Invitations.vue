@@ -11,7 +11,7 @@ onMounted(fetchInvitations)
 
 async function fetchInvitations() {
   try {
-    const response = await axios.get('/cloud-user-registry/v0/invitations')
+    const response = await axios.get('/service/cloud-user-registry/v0/invitations')
     invitations.value = response.data ?? []
     error.value = null
   } catch (err) {
@@ -23,7 +23,7 @@ async function accept(invitation) {
   actionId.value = invitation.id
   actionError.value = null
   try {
-    await axios.post(`/cloud-user-registry/v0/invitations/${invitation.id}/accept`)
+    await axios.post(`/service/cloud-user-registry/v0/invitations/${invitation.id}/accept`)
     await fetchInvitations()
   } catch (err) {
     actionError.value = err.response?.data?.detail ?? err.message
@@ -36,7 +36,7 @@ async function decline(invitation) {
   actionId.value = invitation.id
   actionError.value = null
   try {
-    await axios.post(`/cloud-user-registry/v0/invitations/${invitation.id}/decline`)
+    await axios.post(`/service/cloud-user-registry/v0/invitations/${invitation.id}/decline`)
     await fetchInvitations()
   } catch (err) {
     actionError.value = err.response?.data?.detail ?? err.message

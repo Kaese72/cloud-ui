@@ -33,7 +33,7 @@ onMounted(async () => {
 
 async function fetchGroups() {
   try {
-    const response = await axios.get('/cloud-user-registry/v0/groups')
+    const response = await axios.get('/service/cloud-user-registry/v0/groups')
     groups.value = response.data ?? []
     error.value = null
   } catch (err) {
@@ -43,7 +43,7 @@ async function fetchGroups() {
 
 async function fetchCurrentAndMembers() {
   try {
-    const response = await axios.get('/cloud-user-registry/v0/groups/current')
+    const response = await axios.get('/service/cloud-user-registry/v0/groups/current')
     current.value = response.data
     editName.value = response.data.name
     error.value = null
@@ -57,7 +57,7 @@ async function fetchCurrentAndMembers() {
 
 async function fetchMembers() {
   try {
-    const response = await axios.get('/cloud-user-registry/v0/groups/current/members')
+    const response = await axios.get('/service/cloud-user-registry/v0/groups/current/members')
     members.value = response.data ?? []
     membersError.value = null
   } catch (err) {
@@ -83,7 +83,7 @@ async function saveName() {
   savingName.value = true
   nameError.value = null
   try {
-    const response = await axios.patch('/cloud-user-registry/v0/groups/current', { name: editName.value })
+    const response = await axios.patch('/service/cloud-user-registry/v0/groups/current', { name: editName.value })
     current.value = response.data
     editName.value = response.data.name
     await fetchGroups()
@@ -100,7 +100,7 @@ async function sendInvite() {
   inviteError.value = null
   inviteSuccess.value = null
   try {
-    await axios.post('/cloud-user-registry/v0/groups/current/invitations', { username: inviteUsername.value })
+    await axios.post('/service/cloud-user-registry/v0/groups/current/invitations', { username: inviteUsername.value })
     inviteSuccess.value = `Invitation sent to ${inviteUsername.value}.`
     inviteUsername.value = ''
   } catch (err) {
@@ -120,7 +120,7 @@ async function toggleAdmin(member) {
   memberActionUserId.value = member.userId
   memberActionError.value = null
   try {
-    await axios.put(`/cloud-user-registry/v0/groups/current/members/${member.userId}/admin`, { admin: !member.admin })
+    await axios.put(`/service/cloud-user-registry/v0/groups/current/members/${member.userId}/admin`, { admin: !member.admin })
     await fetchMembers()
   } catch (err) {
     memberActionError.value = err.response?.data?.detail ?? err.message
@@ -140,7 +140,7 @@ async function removeMember(member) {
   memberActionUserId.value = member.userId
   memberActionError.value = null
   try {
-    await axios.delete(`/cloud-user-registry/v0/groups/current/members/${member.userId}`)
+    await axios.delete(`/service/cloud-user-registry/v0/groups/current/members/${member.userId}`)
     if (isSelf) {
       // Can't stay "in" a group we just left - hop to another one we belong to.
       await switchGroup(otherGroups.value[0].id)

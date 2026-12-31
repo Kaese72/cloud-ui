@@ -9,8 +9,8 @@ const error = ref(null)
 onMounted(async () => {
   try {
     const [userResp, groupResp] = await Promise.all([
-      axios.get('/cloud-user-registry/v0/users/me'),
-      axios.get('/cloud-user-registry/v0/groups/current'),
+      axios.get('/service/cloud-user-registry/v0/users/me'),
+      axios.get('/service/cloud-user-registry/v0/groups/current'),
     ])
     user.value = userResp.data
     group.value = groupResp.data
